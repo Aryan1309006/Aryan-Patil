@@ -19,7 +19,7 @@ export default function TechSkill() {
       <hr className="my-8 md:my-10 border-slate-800" />
 
       {/* Skills Grid */}
-      <div className="flex flex-wrap justify-center gap-3 sm:gap-4 md:gap-6">
+     <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 justify-items-center gap-3 sm:gap-4 md:gap-6">
         {skills.map((skill, index) => {
           const Icon = skill.icon;
 

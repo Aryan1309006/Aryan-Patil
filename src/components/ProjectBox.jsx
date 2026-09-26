@@ -2,6 +2,7 @@ import React from "react";
 import { SiGithub } from "react-icons/si";
 import { HiLink } from "react-icons/hi";
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 
 const ProjectBox = ({ project }) => {
   return (
@@ -10,15 +11,20 @@ const ProjectBox = ({ project }) => {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.8 }}
-      className="w-full  md:max-w-full rounded-xl overflow-hidden border border-slate-700 bg-gray-950 hover:border-emerald-500/40 transition-all duration-300"
+      className="w-full md:max-w-full rounded-xl overflow-hidden border border-slate-700 bg-gray-950 hover:border-emerald-500/40 transition-all duration-300"
     >
       {/* Project Image */}
-      <img
-        loading="lazy"
-        src={project.image}
-        alt={project.title}
-        className="w-full h-44 sm:h-52 md:h-56 lg:h-64 object-cover"
-      />
+      <div className="relative w-full aspect-video overflow-hidden group">
+        <img
+          loading="lazy"
+          src={project.image}
+          alt={project.title}
+          className="w-full h-full object-cover object-center transition-transform duration-500 ease-in-out group-hover:scale-110"
+        />
+
+        {/* Grey Shadow Overlay */}
+        <div className="absolute inset-0 bg-gray-900/0 group-hover:bg-gray-900/40 transition-all duration-500 pointer-events-none" />
+      </div>
 
       {/* Content */}
       <div className="p-4 md:p-5">
@@ -50,13 +56,13 @@ const ProjectBox = ({ project }) => {
       {/* Footer */}
       <div className="flex items-center justify-between p-4 border-t border-slate-800">
         <a
-          href={project.liveDemo}
-          target="_blank"
-          rel="noopener noreferrer"
+          href={project.live}
           className="flex items-center gap-2 text-blue-400 hover:text-blue-300 transition"
         >
           <HiLink className="text-lg" />
-          <span className="text-sm sm:text-base cursor-pointer">Live Demo</span>
+          <span className="text-sm sm:text-base cursor-pointer">
+            Live Demo
+          </span>
         </a>
 
         <a

@@ -1,7 +1,6 @@
 import { LuBadgeCheck } from "react-icons/lu";
 import { certifications } from "../assets/assets";
 
-
 export default function Certifications() {
   return (
     <section className="max-w-4xl mx-auto py-5 px-6">
@@ -20,12 +19,19 @@ export default function Certifications() {
             key={cert.id}
             className="rounded-xl overflow-hidden border border-slate-700 bg-gray-950 hover:border-emerald-500/40 hover:-translate-y-2 transition"
           >
-            <img
-              src={cert.image}
-              alt={cert.title}
-              className="w-full h-52 object-cover"
-            />
+            {/* Certificate Image */}
+            {/* Certificate Image */}
+            <div className="relative w-full aspect-[4/3] bg-gray-900 flex items-center justify-center overflow-hidden group">
+              <img
+                src={cert.image}
+                alt={cert.title}
+                loading="lazy"
+                className="w-full h-full object-contain p-2 transition-transform duration-500 group-hover:scale-105"
+              />
 
+              {/* Dark Overlay on Hover */}
+              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-300 pointer-events-none" />
+            </div>
             <div className="p-5">
               <h3 className="text-xl font-semibold">{cert.title}</h3>
 
@@ -44,7 +50,12 @@ export default function Certifications() {
                 ))}
               </div>
 
-              <button className="mt-6 w-full py-2 rounded-lg bg-blue-400 hover:bg-blue-300 transition cursor-pointer">
+              <button
+                onClick={() =>
+                  window.open(cert.image, "_blank", "noopener,noreferrer")
+                }
+                className="mt-6 w-full py-2 rounded-lg bg-blue-400 hover:bg-blue-300 transition cursor-pointer"
+              >
                 View Certificate
               </button>
             </div>

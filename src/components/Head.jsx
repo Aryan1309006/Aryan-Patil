@@ -86,7 +86,7 @@ const Head = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5 }}
-          className="text-gray-400 px-3 flex justify-left md:w-2xl md:items-start"
+          className="text-gray-400 px-3 flex justify-left md:w-xl md:items-start lg:w-2xl"
         >
           {" "}
           <TypeAnimation
