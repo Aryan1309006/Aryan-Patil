@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #020617;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(#033b70, #14b8a6);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(#033b70, #033b70);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #033b70 #020617;
+}
