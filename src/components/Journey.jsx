@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
-import { SiGithub } from "react-icons/si";
+import { LuMilestone } from "react-icons/lu";
+
 const journeyData = [
   {
     year: "2023",
@@ -31,27 +32,30 @@ export default function Journey() {
   return (
     <section
       id="journey"
-      className="w-full max-w-4xl mx-auto px-4 md:px-6 pt-20 py-5 text-white overflow-x-hidden"
+      className="w-full max-w-4xl mx-auto px-4 sm:px-6 py-8 text-white overflow-x-hidden"
     >
       <div className="flex items-center gap-3">
         <div className="p-3 rounded-2xl border border-cyan-500/30 bg-cyan-500/10">
-          <SiGithub className="text-3xl text-cyan-400" />
+          <LuMilestone className="text-3xl text-cyan-400" />
         </div>
 
         <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold">
-           Professional Journey
+          Professional Journey
         </h2>
       </div>
+
+      <hr className="my-6 border-slate-800" />
+
       <div className="relative mt-8">
         {/* Timeline Line */}
         <div className="absolute left-4 md:left-1/2 top-0 h-full w-0.5 bg-zinc-700 md:-translate-x-1/2" />
 
         {journeyData.map((item, index) => (
           <motion.div
-            key={index}
+            key={item.year}
             initial={{
               opacity: 0,
-              x: index % 2 === 0 ? -80 : 80,
+              x: index % 2 === 0 ? -60 : 60,
             }}
             whileInView={{
               opacity: 1,
@@ -60,9 +64,7 @@ export default function Journey() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
             className={`relative flex mb-12 md:mb-16 ${
-              index % 2 === 0
-                ? "md:justify-start"
-                : "md:justify-end"
+              index % 2 === 0 ? "md:justify-start" : "md:justify-end"
             }`}
           >
             {/* Dot */}
@@ -100,15 +102,15 @@ export default function Journey() {
                 transition-all
               "
             >
-              <span className="text-cyan-400 font-semibold">
+              <span className="text-cyan-400 font-semibold text-sm">
                 {item.year}
               </span>
 
-              <h3 className="text-xl md:text-2xl font-bold mt-2">
+              <h3 className="text-xl md:text-2xl font-bold mt-1">
                 {item.title}
               </h3>
 
-              <p className="text-gray-400 mt-3 leading-relaxed">
+              <p className="text-gray-400 mt-2 text-sm sm:text-base leading-relaxed">
                 {item.description}
               </p>
             </div>

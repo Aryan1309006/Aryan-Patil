@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import {GitHubCalendar} from "react-github-calendar";
+import { GitHubCalendar } from "react-github-calendar";
 import { FiCode, FiFolder, FiUserPlus, FiUsers } from "react-icons/fi";
 import { SiGithub } from "react-icons/si";
 
@@ -7,13 +7,27 @@ export default function Githubdata() {
   const [user, setUser] = useState(null);
 
   useEffect(() => {
+    let isMounted = true;
+
     fetch("https://api.github.com/users/Aryan1309006")
-      .then((res) => res.json())
-      .then((data) => setUser(data));
+      .then((res) => {
+        if (!res.ok) throw new Error("Failed to fetch user");
+        return res.json();
+      })
+      .then((data) => {
+        if (isMounted) setUser(data);
+      })
+      .catch((err) => {
+        console.warn("GitHub API error:", err);
+      });
+
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   return (
-    <section className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-7 md:py-5">
+    <section id="github" className="w-full max-w-4xl mx-auto px-4 sm:px-6 py-8">
       {/* Heading */}
       <div className="flex items-center gap-3">
         <div className="p-3 rounded-2xl border border-cyan-500/30 bg-cyan-500/10">
@@ -28,52 +42,50 @@ export default function Githubdata() {
       <hr className="my-6 border-slate-800" />
 
       {/* Calendar */}
-    <div className="max-w-[90vw] md:min-w-full rounded-2xl border border-emerald-500/20 bg-[#0f172a] p-4 sm:p-6 overflow-x-hidden mx-auto">
-  {/* <div className="">
-  <div className="min-w-[720px] "> */}
-    <GitHubCalendar
-      username="Aryan1309006"
-      colorScheme="dark"
-      blockSize={12}
-      blockMargin={2}
-      fontSize={13}
-      
-    />
- 
+      <div className="w-full rounded-2xl border border-emerald-500/20 bg-[#0f172a] p-4 sm:p-6 overflow-x-auto">
+        <div className="min-w-fit flex justify-center">
+          <GitHubCalendar
+            username="Aryan1309006"
+            colorScheme="dark"
+            blockSize={12}
+            blockMargin={3}
+            fontSize={13}
+          />
+        </div>
 
-  <p className="mt-4 text-center text-xs text-gray-500 sm:hidden">
-    ← Swipe horizontally to view the full calendar →
-  </p>
-</div>
+        <p className="mt-4 text-center text-xs text-gray-500 sm:hidden">
+          ← Swipe horizontally to view the full calendar →
+        </p>
+      </div>
 
       {/* Stats */}
-    {user && (
-  <div className="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-    <StatCard
-      title="Followers"
-      value={user.followers}
-      icon={<FiUsers />}
-    />
+      {user && (
+        <div className="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          <StatCard
+            title="Followers"
+            value={user.followers ?? 0}
+            icon={<FiUsers />}
+          />
 
-    <StatCard
-      title="Following"
-      value={user.following}
-      icon={<FiUserPlus />}
-    />
+          <StatCard
+            title="Following"
+            value={user.following ?? 0}
+            icon={<FiUserPlus />}
+          />
 
-    <StatCard
-      title="Repositories"
-      value={user.public_repos}
-      icon={<FiFolder />}
-    />
+          <StatCard
+            title="Repositories"
+            value={user.public_repos ?? 0}
+            icon={<FiFolder />}
+          />
 
-    
-    <StatCard title="Projects" value="12+" icon={<FiCode />} />
-  </div>
-)}
+          <StatCard title="Projects" value="12+" icon={<FiCode />} />
+        </div>
+      )}
     </section>
   );
 }
+
 function StatCard({ title, value, icon }) {
   return (
     <div className="rounded-xl border border-emerald-500/20 bg-[#0f172a] p-5 text-center transition-all duration-300 hover:border-cyan-400 hover:-translate-y-1">

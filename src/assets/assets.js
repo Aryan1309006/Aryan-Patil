@@ -1,40 +1,189 @@
 import {
+  SiC,
+  SiCplusplus,
   SiJavascript,
   SiTypescript,
-  SiTailwindcss,
-  SiSass,
-  SiFramer,
+  SiPython,
+  SiHtml5,
+  SiCss,
   SiReact,
-  SiRedux,
   SiNextdotjs,
+  SiTailwindcss,
+  SiRedux,
+  SiFramer,
   SiNodedotjs,
   SiExpress,
   SiMongodb,
+  SiMysql,
   SiSupabase,
+  SiOpenai,
+  SiGit,
+  SiGithub,
   SiPostgresql,
-  SiFirebase,
-  SiDocker,
 } from "react-icons/si";
+import { FaJava } from "react-icons/fa";
+import { VscVscode } from "react-icons/vsc";
 
-import cryptovision from "../assets/Images/projects/CryptoVision.png";
-import smartstock from "../assets/Images/projects/SmartStock.png";
-// import Applied_AI_Foundations from "../assets/Images/cirtification/Applied AI Foundations.png"
-// skills.js
+import cryptovision from "./Images/projects/CryptoVision.png";
+import smartstock from "./Images/projects/SmartStock.png";
+
+import Applied_AI_Foundations from "./Images/cirtification/Applied AI Foundations.png";
+import Introduction_to_Large_Language_Models from "./Images/cirtification/Introduction to Large Language Models.png";
+import Node_Basic from "./Images/cirtification/Node (Basic).png";
+import Web_Development_Basics from "./Images/cirtification/Web Development Basics.png";
+import Python_Basic from "./Images/cirtification/Python (Basic).png";
+import Getting_Started_with_Cybersecurity from "./Images/cirtification/Getting Started with Cybersecurity.png";
 
 export const skills = [
-  { name: "JavaScript", icon: SiJavascript, color: "text-yellow-400" },
-  { name: "React", icon: SiReact, color: "text-blue-400" },
-  { name: "Tailwind", icon: SiTailwindcss, color: "text-cyan-400" },
-  { name: "Node.js", icon: SiNodedotjs, color: "text-green-500" },
-  { name: "Express", icon: SiExpress, color: "text-gray-400" },
-  { name: "MongoDB", icon: SiMongodb, color: "text-green-500" },
-  { name: "Next.js", icon: SiNextdotjs, color: "text-white" },
-  { name: "TypeScript", icon: SiTypescript, color: "text-blue-500" },
-  { name: "Redux", icon: SiRedux, color: "text-purple-500" },
-  { name: "SCSS", icon: SiSass, color: "text-pink-500" },
-  { name: "Framer", icon: SiFramer, color: "text-pink-500" },
-  { name: "Supabase", icon: SiSupabase, color: "text-green-400" },
+  // Programming Languages
+  {
+    name: "C",
+    icon: SiC,
+    color: "text-blue-500",
+    category: "Programming Languages",
+  },
+  {
+    name: "C++",
+    icon: SiCplusplus,
+    color: "text-blue-500",
+    category: "Programming Languages",
+  },
+  {
+    name: "Java",
+    icon: FaJava,
+    color: "text-red-500",
+    category: "Programming Languages",
+  },
+  {
+    name: "JavaScript",
+    icon: SiJavascript,
+    color: "text-yellow-400",
+    category: "Programming Languages",
+  },
+  {
+    name: "Python",
+    icon: SiPython,
+    color: "text-yellow-400",
+    category: "Programming Languages",
+  },
+
+  // Frontend
+  {
+    name: "HTML5",
+    icon: SiHtml5,
+    color: "text-orange-500",
+    category: "Frontend",
+  },
+  {
+    name: "CSS3",
+    icon: SiCss,
+    color: "text-blue-500",
+    category: "Frontend",
+  },
+  {
+    name: "React",
+    icon: SiReact,
+    color: "text-blue-400",
+    category: "Frontend",
+  },
+  {
+    name: "Next.js",
+    icon: SiNextdotjs,
+    color: "text-white",
+    category: "Frontend",
+  },
+  {
+    name: "Tailwind CSS",
+    icon: SiTailwindcss,
+    color: "text-cyan-400",
+    category: "Frontend",
+  },
+  {
+    name: "TypeScript",
+    icon: SiTypescript,
+    color: "text-blue-500",
+    category: "Frontend",
+  },
+  {
+    name: "Redux",
+    icon: SiRedux,
+    color: "text-purple-500",
+    category: "Frontend",
+  },
+  {
+    name: "Framer Motion",
+    icon: SiFramer,
+    color: "text-pink-500",
+    category: "Frontend",
+  },
+
+  // Backend
+  {
+    name: "Node.js",
+    icon: SiNodedotjs,
+    color: "text-green-500",
+    category: "Backend",
+  },
+  {
+    name: "Express.js",
+    icon: SiExpress,
+    color: "text-gray-400",
+    category: "Backend",
+  },
+
+  // Database
+  {
+    name: "MongoDB",
+    icon: SiMongodb,
+    color: "text-green-500",
+    category: "Database",
+  },
+  {
+    name: "Supabase",
+    icon: SiSupabase,
+    color: "text-green-400",
+    category: "Database",
+  },
+  {
+    name: "PostgreSQL",
+    icon: SiPostgresql,
+    color: "text-blue-500",
+    category: "Database",
+  },
+  {
+    name: "MySQL",
+    icon: SiMysql,
+    color: "text-blue-400",
+    category: "Database",
+  },
+
+  // Tools & AI
+  {
+    name: "Git",
+    icon: SiGit,
+    color: "text-orange-500",
+    category: "Tools",
+  },
+  {
+    name: "GitHub",
+    icon: SiGithub,
+    color: "text-white",
+    category: "Tools",
+  },
+  {
+    name: "OpenAI",
+    icon: SiOpenai,
+    color: "text-white",
+    category: "Tools",
+  },
+  {
+    name: "VS Code",
+    icon: VscVscode,
+    color: "text-blue-400",
+    category: "Tools",
+  },
 ];
+
 export const projects = [
   {
     id: 1,
@@ -54,7 +203,7 @@ export const projects = [
   },
   {
     id: 2,
-    image: cryptovision ,
+    image: cryptovision,
     title: "CryptoVision",
     description:
       "A cryptocurrency tracking dashboard built with React and Vite. Provides real-time cryptocurrency prices, market trends, interactive charts, and detailed coin information to help users explore the crypto market.",
@@ -63,81 +212,10 @@ export const projects = [
       { icon: SiTailwindcss, color: "text-cyan-400" },
       { icon: SiJavascript, color: "text-yellow-400" },
     ],
-    github: "",
+    github: "https://github.com/Aryan1309006",
     live: "",
   },
-  
 ];
-
-// export const certifications = [
-//   {
-//     id: 1,
-//     title: "Frontend Web Development",
-//     issuer: "Udemy",
-//     date: "March 2026",
-//     credentialId: "UD-FE-2026-001",
-//     image: "https://picsum.photos/600/400?random=101",
-//     skills: ["HTML", "CSS", "JavaScript", "React", "Tailwind CSS"],
-//     verifyLink: "#",
-//   },
-//   {
-//     id: 2,
-//     title: "React.js Advanced",
-//     issuer: "Coursera",
-//     date: "January 2026",
-//     credentialId: "CR-REACT-8742",
-//     image: "https://picsum.photos/600/400?random=102",
-//     skills: ["React", "Hooks", "Context API", "Redux", "React Router"],
-//     verifyLink: "#",
-//   },
-//   {
-//     id: 3,
-//     title: "Node.js Backend Development",
-//     issuer: "freeCodeCamp",
-//     date: "December 2025",
-//     credentialId: "FCC-NODE-7854",
-//     image: "https://picsum.photos/600/400?random=103",
-//     skills: ["Node.js", "Express", "MongoDB", "REST API"],
-//     verifyLink: "#",
-//   },
-//   {
-//     id: 4,
-//     title: "Python Programming",
-//     issuer: "Google",
-//     date: "October 2025",
-//     credentialId: "GO-PY-4592",
-//     image: "https://picsum.photos/600/400?random=104",
-//     skills: ["Python", "OOP", "Data Structures", "Algorithms"],
-//     verifyLink: "#",
-//   },
-//   {
-//     id: 5,
-//     title: "Cloud Fundamentals",
-//     issuer: "Microsoft",
-//     date: "August 2025",
-//     credentialId: "MS-AZ900-9845",
-//     image: "https://picsum.photos/600/400?random=105",
-//     skills: ["Azure", "Cloud Computing", "Virtual Machines", "Storage"],
-//     verifyLink: "#",
-//   },
-//   {
-//     id: 6,
-//     title: "Git & GitHub Masterclass",
-//     issuer: "LinkedIn Learning",
-//     date: "June 2025",
-//     credentialId: "LI-GIT-2256",
-//     image: "https://picsum.photos/600/400?random=106",
-//     skills: ["Git", "GitHub", "Version Control", "Collaboration"],
-//     verifyLink: "#",
-//   },
-// ];
-
-import Applied_AI_Foundations from "../assets/Images/cirtification/Applied AI Foundations.png";
-import Introduction_to_Large_Language_Models from "../assets/Images/cirtification/Introduction to Large Language Models.png";
-import Node_Basic from "../assets/Images/cirtification/Node (Basic).png";
-import Web_Development_Basics from "../assets/Images/cirtification/Web Development Basics.png";
-import Python_Basic from "../assets/Images/cirtification/Python (Basic).png";
-import Getting_Started_with_Cybersecurity from "../assets/Images/cirtification/Getting Started with Cybersecurity.png";
 
 export const certifications = [
   {
