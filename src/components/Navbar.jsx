@@ -1,17 +1,7 @@
-import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
+import cvPdf from "../assets/Aryan Patil.pdf";
 
 const Navbar = ({ isScroll }) => {
-  const [time, setTime] = useState(() => new Date().toLocaleTimeString());
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setTime(new Date().toLocaleTimeString());
-    }, 1000);
-
-    return () => clearInterval(timer);
-  }, []);
-
   return (
     <motion.header
       initial={{ opacity: 0, y: -20 }}
@@ -25,9 +15,13 @@ const Navbar = ({ isScroll }) => {
         Aryan<span className="text-cyan-400">.</span>
       </a>
 
-      <div className="text-gray-300 text-sm sm:text-base font-mono tabular-nums">
-        {time}
-      </div>
+      <a
+        href={cvPdf}
+        download="Aryan Patil CV.pdf"
+        className="inline-flex min-h-10 items-center justify-center rounded-lg bg-cyan-500 px-4 py-2 text-sm font-semibold text-slate-950 transition-colors hover:bg-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+      >
+        Download CV
+      </a>
     </motion.header>
   );
 };

@@ -22,7 +22,7 @@ const journeyData = [
   },
   {
     year: "2026",
-    title: "Full Stack Developer",
+    title: "Full-Stack Development & Project Building",
     description:
       "Building scalable applications and creating modern user experiences.",
   },

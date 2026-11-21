@@ -6,6 +6,7 @@ import { LuPhone } from "react-icons/lu";
 
 export default function Contact() {
   const form = useRef();
+  const isSendingRef = useRef(false);
   const [status, setStatus] = useState({ type: "", message: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -15,6 +16,8 @@ export default function Contact() {
 
   const sendEmail = async (e) => {
     e.preventDefault();
+    if (isSendingRef.current) return;
+
     if (!serviceId || !templateId || !publicKey) {
       setStatus({
         type: "error",
@@ -23,6 +26,7 @@ export default function Contact() {
       return;
     }
 
+    isSendingRef.current = true;
     setIsSubmitting(true);
     setStatus({ type: "", message: "" });
 
@@ -40,6 +44,7 @@ export default function Contact() {
         message: "Failed to send message. Please try again or email directly.",
       });
     } finally {
+      isSendingRef.current = false;
       setIsSubmitting(false);
     }
   };
@@ -87,7 +92,7 @@ export default function Contact() {
               <p className="text-cyan-400 font-medium flex items-center gap-2">
                 <LuPhone /> Phone
               </p>
-              <p className="text-zinc-300">+91 98765 43210</p>
+              <p className="text-zinc-300">+91 86557 17097</p>
             </div>
 
             <div>

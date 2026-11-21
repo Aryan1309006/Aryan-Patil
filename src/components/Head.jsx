@@ -1,5 +1,5 @@
 import { TypeAnimation } from "react-type-animation";
-import Aryan from "../assets/aryan.jpg";
+import Aryan from "../assets/aryan.png";
 import { faLocationDot } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { motion } from "framer-motion";
@@ -90,10 +90,10 @@ const Head = () => {
         <h2 className="text-xl sm:text-2xl text-cyan-400 font-medium text-center md:text-left">
           Full-Stack Developer | Next.js, React, Node.js
         </h2>
-        <div className="text-gray-300 text-base sm:text-lg leading-relaxed text-center md:text-left max-w-2xl mt-2">
+        <div className="text-gray-300 text-base sm:text-lg leading-relaxed text-center md:text-left w-2xl max-w-2xl mt-2">
           <TypeAnimation
             sequence={[
-              "Self-taught Full-Stack Developer from India, specializing in modern web technologies and open-source development. Passionate about building scalable applications with Next.js and contributing to the developer community through open-source projects.",
+              "IT Engineering student passionate about building full-stack web applications using React, Node.js, Express and MongoDB. I enjoy solving real-world problems through technology.",
             ]}
             wrapper="span"
             speed={50}
