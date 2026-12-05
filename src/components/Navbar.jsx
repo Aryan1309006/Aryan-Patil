@@ -17,7 +17,7 @@ const Navbar = ({ isScroll }) => {
 
       <a
         href={cvPdf}
-        download="Aryan Patil CV.pdf"
+        download="Aryan Patil.pdf"
         className="inline-flex min-h-10 items-center justify-center rounded-lg bg-cyan-500 px-4 py-2 text-sm font-semibold text-slate-950 transition-colors hover:bg-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
       >
         Download CV

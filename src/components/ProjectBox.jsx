@@ -18,6 +18,7 @@ const ProjectBox = ({ project }) => {
         {/* Project Image */}
         <div className="relative w-full aspect-video overflow-hidden group bg-gray-900">
           <img
+            decoding="async"
             loading="lazy"
             src={project.image}
             alt={project.title}
@@ -30,9 +31,7 @@ const ProjectBox = ({ project }) => {
         <div className="p-4 md:p-5">
           {/* Title + Tech Stack */}
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-            <h3 className="text-lg sm:text-xl font-bold">
-              {project.title}
-            </h3>
+            <h3 className="text-lg sm:text-xl font-bold">{project.title}</h3>
 
             <div className="flex flex-wrap gap-2">
               {project.techStack.map((item, index) => {

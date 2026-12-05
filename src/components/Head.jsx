@@ -90,7 +90,7 @@ const Head = () => {
         <h2 className="text-xl sm:text-2xl text-cyan-400 font-medium text-center md:text-left">
           Full-Stack Developer | Next.js, React, Node.js
         </h2>
-        <div className="text-gray-300 text-base sm:text-lg leading-relaxed text-center md:text-left w-2xl max-w-2xl mt-2">
+        <div className="mt-2 w-full max-w-2xl px-1 text-center text-sm leading-relaxed text-gray-300 sm:px-0 sm:text-base md:w-[42rem] md:max-w-full md:text-left md:text-lg">
           <TypeAnimation
             sequence={[
               "IT Engineering student passionate about building full-stack web applications using React, Node.js, Express and MongoDB. I enjoy solving real-world problems through technology.",
